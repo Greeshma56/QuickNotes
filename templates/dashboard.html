@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 My Notes</h1>
+
+<form method="POST">
+
+    <textarea
+        name="note"
+        placeholder="Write your note here..."
+        required>
+    </textarea>
+
+    <br>
+
+    <button type="submit">
+        Add Note
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Your Notes</h2>
+
+{% if notes %}
+
+    {% for note in notes %}
+
+    <div class="note">
+
+        <p>{{ note[1] }}</p>
+
+        <a href="/delete/{{ note[0] }}">
+
+            <button class="delete-btn">
+
+                Delete
+
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>No notes available.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/logout">
+
+<button>
+
+Logout
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+</html>
